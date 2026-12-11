@@ -1,6 +1,8 @@
 from dataclasses import dataclass
 from enum import Enum
 
+from .column_rule import ColumnRule
+
 class VariableType(Enum):
     NOMINAL = "nominal"
     ORDINAL = "ordinal"
@@ -22,6 +24,8 @@ class Variable:
     missing_values: tuple[object, ...] = ()
 
     categories: tuple[tuple[int | str, str], ...] = ()
+
+    rules: tuple[ColumnRule, ...] = ()
 
     def label_for(self, value: int | str) -> str:
         return dict(self.categories).get(value, str(value))
