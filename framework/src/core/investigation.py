@@ -3,6 +3,7 @@ from typing import Generic, TypeVar
 
 from .analyzer import HypothesisAnalyzer
 from .data_preparer import PreparedData
+from .data_transformer import DataTransformer
 from .hypothesis import Hypothesis
 from .presenter import ResultPresenter
 from .result import HypothesisResult
@@ -30,9 +31,13 @@ class Investigation(Generic[TResult]):
     analyzer: HypothesisAnalyzer[TResult]
 
     presenters: tuple[ResultPresenter[TResult], ...] = ()
+    transformer: DataTransformer | None = None
 
     def analyze(self, hypothesis: Hypothesis, prepared: PreparedData) -> TResult:
-        return self.analyzer.analyze(hypothesis, prepared.data.copy())
+        data = prepared.data.copy()
+        if self.transformer is not None:
+            data = self.transformer.transform(data)
+        return self.analyzer.analyze(hypothesis, data)
 
     def present(self, result: TResult) -> None:
         for presenter in self.presenters:
