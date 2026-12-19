@@ -95,12 +95,34 @@ def grafico_faltas(result: ResultadoDescritivo) -> None:
     plt.close(fig)
 
 
+def grafico_reprovacoes_por_codigo(result: ResultadoDescritivo) -> None:
+    grupos = result.grupos
+    fig, ax = plt.subplots(figsize=(9, 4), layout="constrained")
+    caixas = ax.boxplot(
+        [g.notas for g in grupos], widths=0.5, patch_artist=True,
+        boxprops={"facecolor": "#c7e6e6", "edgecolor": "#176b73"},
+        medianprops={"color": "#154354", "linewidth": 2},
+        flierprops={"marker": "o", "markersize": 4, "markeredgecolor": "#176b73"},
+    )
+    posicoes = range(1, len(grupos) + 1)
+    medias = ax.scatter(posicoes, [g.media for g in grupos], color="#a84917", marker="D", zorder=4)
+    ax.set_xticks(posicoes, [f"{g.faixa}\n(n={g.estudantes})" for g in grupos])
+    ax.set(title="Figura 3A — Nota final por código de reprovações anteriores",
+           xlabel="Código original de failures", ylabel="Nota final (G3)", ylim=(-0.6, 20.6))
+    ax.set_yticks(range(0, 21, 2))
+    ax.set_axisbelow(True)
+    ax.grid(axis="y", alpha=0.25)
+    ax.legend([caixas["medians"][0], medias], ["Mediana", "Média"], ncol=2)
+    plt.show()
+    plt.close(fig)
+
+
 def grafico_reprovacoes(result: ResultadoDescritivo) -> None:
     grupos = result.grupos
     limites = np.arange(22) - 0.5
     fig, eixos = plt.subplots(1, len(grupos), figsize=(10, 4), sharex=True, sharey=True,
                               squeeze=False, layout="constrained")
-    fig.suptitle("Distribuição das notas por histórico de reprovação")
+    fig.suptitle("Figura 3B — Comparação complementar por presença de reprovação")
     for ax, grupo in zip(eixos[0], grupos, strict=True):
         cor = "#176b73" if grupo.faixa == "Sem registro" else "#a84917"
         pesos = np.full(grupo.estudantes, 100 / grupo.estudantes)

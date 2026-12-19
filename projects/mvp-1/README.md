@@ -10,18 +10,11 @@ Usamos o arquivo `student-por.csv` da disciplina de Português. O conjunto *Stud
 
 ## Como executar
 
-A versão de entrega é identificada pela tag mvp-1-entrega, de 19 de dezembro de 2026. [Notebook no Colab](https://colab.research.google.com/github/ArthurHenriqueSilva/Data-science-machine-learning-course-projects/blob/mvp-1-entrega/projects/mvp-1/student_performance.ipynb)
+A versão de entrega é identificada pela tag mvp-1-entrega-v2, de 19 de dezembro de 2026. [Notebook no Colab](https://colab.research.google.com/github/ArthurHenriqueSilva/Data-science-machine-learning-course-projects/blob/mvp-1-entrega-v2/projects/mvp-1/student_performance.ipynb)
 
 ### No Colab
 
-O notebook usa os módulos Python do repositório. Com a versão publicada, use uma célula auxiliar na mesma sessão do notebook. Os comandos obtêm o clone da tag e selecionam sua pasta como diretório de trabalho.
-
-```python
-!git clone --branch mvp-1-entrega --single-branch https://github.com/ArthurHenriqueSilva/Data-science-machine-learning-course-projects.git
-%cd /content/Data-science-machine-learning-course-projects
-```
-
-Abra o notebook da tag e execute as células na ordem, usando o diretório do clone como pasta de trabalho da sessão. Caso o clone já exista, basta executar a linha que seleciona o diretório. Se a sessão for reiniciada, confirme o diretório de trabalho antes de executar o relatório.
+Em uma sessão nova, selecione **Ambiente de execução → Executar tudo**. A primeira célula clona a tag em uma pasta temporária do Colab e carrega os dados da UCI. É necessário acesso à internet.
 
 ### No computador
 
@@ -29,7 +22,7 @@ Instale as dependências do requirements.txt da raiz do clone no ambiente virtua
 
 Quando o CSV estiver disponível localmente, coloque student-por.csv extraído em projects/mvp-1/data/raw/. Se ele estiver ausente, será obtida a cópia oficial da UCI. [ZIP original da UCI](https://archive.ics.uci.edu/ml/machine-learning-databases/00320/student.zip)
 
-O notebook apresenta gráficos de pontos para o tempo de estudo, um gráfico de bolhas para as faltas e histogramas percentuais para as reprovações anteriores e uma comparação de médias por faixa de G2 em cada escola. As tabelas registram as estatísticas descritivas por grupo.
+O notebook apresenta gráficos de pontos para o tempo de estudo, um gráfico de bolhas para as faltas, um boxplot por código de reprovação, histogramas por presença de reprovação e uma comparação de médias por faixa de G2 em cada escola. As tabelas registram as estatísticas descritivas por grupo.
 
 O relatório inclui uma análise complementar de tempo de estudo, faltas e reprovações dentro da mesma escola e do mesmo valor de G2.
 
@@ -38,7 +31,7 @@ O relatório inclui uma análise complementar de tempo de estudo, faltas e repro
 1. **Formulação das hipóteses.** Definir as perguntas e as variáveis de cada comparação.
 2. **Aquisição dos dados.** Carregar o CSV local ou obtê-lo da UCI.
 3. **Preparação dos dados.** Selecionar colunas, converter tipos, validar os valores e excluir registros sem um par válido.
-4. **Transformação** Derivar um código de grupo de cada valor. As faltas passam por discretização em faixas, as reprovações por recodificação binária e o tempo de estudo conserva seus códigos originais.
+4. **Transformação.** Criar faixas de faltas e de G2. Preservar os códigos de tempo de estudo e de reprovações. Na H3, agrupar as reprovações em duas categorias apenas para as comparações complementares.
 5. **Agrupamento e agregação.** Reunir as notas pelo código de grupo e calcular frequências e estatísticas descritivas.
 6. **Visualização e interpretação.** Apresentar gráficos e tabelas e discutir os padrões e os limites da análise.
 

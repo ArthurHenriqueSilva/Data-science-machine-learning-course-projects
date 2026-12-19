@@ -26,6 +26,7 @@ from etapa_05_graficos import (
     ApresentacaoPorEscola,
     grafico_faltas,
     grafico_reprovacoes,
+    grafico_reprovacoes_por_codigo,
     grafico_tempo_de_estudo,
 )
 
@@ -67,6 +68,13 @@ investigacao_faltas = Investigation[ResultadoDescritivo](
 investigacao_reprovacoes = Investigation[ResultadoDescritivo](
     identifier=h3.identifier,
     description=h3.title,
+    analyzer=ComparacaoDasNotasPorGrupo(reprovacoes, nota, reprovacoes.name, str),
+    presenters=(ApresentacaoDasNotas(grafico_reprovacoes_por_codigo),),
+)
+
+investigacao_reprovacoes_binaria = Investigation[ResultadoDescritivo](
+    identifier="H3-binaria",
+    description="Presença de reprovação anterior",
     analyzer=ComparacaoDasNotasPorGrupo(
         reprovacoes, nota, coluna_grupo, rotulos_reprovacoes.__getitem__,
     ),

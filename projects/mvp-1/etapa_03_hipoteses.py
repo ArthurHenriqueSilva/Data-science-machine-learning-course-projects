@@ -20,7 +20,7 @@ h2 = Hypothesis(
 h3 = Hypothesis(
     identifier="H3",
     title="Reprovações anteriores",
-    statement="Estudantes com registro de reprovação anterior tendem a ter notas finais mais baixas.",
+    statement="Códigos mais altos de reprovações anteriores tendem a acompanhar notas finais mais baixas.",
     variables=(reprovacoes, nota),
 )
 
