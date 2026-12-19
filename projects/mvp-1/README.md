@@ -10,7 +10,7 @@ Usamos o arquivo `student-por.csv` da disciplina de Português. O conjunto *Stud
 
 ## Como executar
 
-A versão de entrega é identificada pela tag mvp-1-entrega, de 17 de dezembro de 2026. [Notebook no Colab](https://colab.research.google.com/github/ArthurHenriqueSilva/Data-science-machine-learning-course-projects/blob/mvp-1-entrega/projects/mvp-1/student_performance.ipynb)
+A versão de entrega é identificada pela tag mvp-1-entrega, de 19 de dezembro de 2026. [Notebook no Colab](https://colab.research.google.com/github/ArthurHenriqueSilva/Data-science-machine-learning-course-projects/blob/mvp-1-entrega/projects/mvp-1/student_performance.ipynb)
 
 ### No Colab
 
